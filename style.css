@@ -1,0 +1,12 @@
+body {
+    cursor: url("lapras-cursor.png"), auto;
+}
+
+
+.dragBox {
+    position: absolute;
+    padding: 15px;
+    border: 2px solid black;
+    background: white;
+    cursor: url("lapras-cursor.png"), auto;
+}

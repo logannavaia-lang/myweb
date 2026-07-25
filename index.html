@@ -1,4 +1,200 @@
-<1!DOCTYPE html>
-  <html>
-  <head>
-    
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navaia's World</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body style="background: linear-gradient(#0ce2f1, #6ad9b6);">
+
+
+<!-- Spotify Box -->
+<div class="dragBox" id="musicBox" style="
+    top:20px;
+    right:20px;
+">
+
+    <h3>🎵 Music</h3>
+
+    <iframe
+        style="border-radius:12px;"
+        src="https://open.spotify.com/embed/playlist/37i9dQZF1E4t24wJAaAtlp"
+        width="300"
+        height="152"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+
+</div>
+
+
+
+<!-- Welcome Box -->
+<div class="dragBox" id="welcomeBox" style="
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+">
+
+    <cite><strong>Navaia's World</strong></cite>
+
+    <h2>Welcome!</h2>
+
+    <h3>Hello, I'm Navaia 👋</h3>
+
+    <p>What is up world!</p>
+
+    <img src="believeinyourdreams.jpeg" width="180">
+
+    <br><br>
+
+    <p id="timeElement">
+        Loading time...
+    </p>
+
+</div>
+
+
+
+<!-- TikTok Box -->
+<div class="dragBox" id="tiktokBox" style="
+    top:80px;
+    left:60px;
+">
+
+    <h3>📱 Follow Me!</h3>
+
+    <img src="tik-tok.jpeg" width="100">
+
+    <br><br>
+
+    <a href="https://www.tiktok.com/@laprasnav/" target="_blank">
+        @laprasnav
+    </a>
+
+</div>
+
+
+
+<!-- Games Box -->
+<div class="dragBox" id="gamesBox" style="
+    top:300px;
+    left:80px;
+">
+
+    <h3>🎮 Games</h3>
+
+    <p>
+        Minecraft<br>
+        Red Dead Redemption<br>
+        tonyhawk proskater
+    </p>
+
+</div>
+
+
+
+<!-- Projects Box -->
+<div class="dragBox" id="projectsBox" style="
+    top:300px;
+    right:100px;
+">
+
+    <h3>my favourite things to do</h3>
+
+    <p>
+        code<br>
+        game<br>
+        swim
+    </p>
+
+</div>
+
+
+
+<script>
+
+
+// CLOCK
+
+function updateTime(){
+
+    document.getElementById("timeElement").textContent =
+    new Date().toLocaleString();
+
+}
+
+updateTime();
+
+setInterval(updateTime, 1000);
+
+
+
+
+// DRAGGING
+
+let boxes = document.querySelectorAll(".dragBox");
+
+
+boxes.forEach(function(box){
+
+    makeDraggable(box);
+
+});
+
+
+
+function makeDraggable(element){
+
+    let startX = 0;
+    let startY = 0;
+
+
+    element.onmousedown = function(event){
+
+        startX = event.clientX;
+        startY = event.clientY;
+
+
+        document.onmousemove = function(event){
+
+            let moveX = startX - event.clientX;
+            let moveY = startY - event.clientY;
+
+
+            startX = event.clientX;
+            startY = event.clientY;
+
+
+            element.style.top =
+            (element.offsetTop - moveY) + "px";
+
+
+            element.style.left =
+            (element.offsetLeft - moveX) + "px";
+
+        };
+
+
+        document.onmouseup = function(){
+
+            document.onmousemove = null;
+
+        };
+
+    };
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
